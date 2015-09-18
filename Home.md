@@ -48,3 +48,37 @@ To deploy to production server, first package (including node dependencies) then
 To change the profile on the production server (e.g. to user datasources.production.json)
     
     slc ctl -C http://localhost:8701/   env-set Estates-API NODE_ENV=production   
+
+
+# Installing the Strongloop production server (Centos 6.3)
+
+Ensure python 2.7 installed:
+
+    sudo sh -c 'wget -qO- http://people.redhat.com/bkabrda/scl_python27.repo >> /etc/yum.repos.d/scl.repo'
+    sudo yum -y install python27
+    scl enable python27 bash
+   
+I've had problems install ing strongloop-pm with node installed via yum.  Seems to work with node installed from source:
+   
+    cd /opt
+    sudo -s
+    wget http://nodejs.org/dist/v0.10.26/node-v0.10.26.tar.gz
+    tar xzf node-v0.10.26.tar.gz
+    cd node-v0.10.26
+   
+    python ./configure --prefix=/usr
+    make
+    make install
+   
+Install strongloop pm;
+
+    sudo npm install -g strong-pm
+    sudo sl-pm-install --upstart=0.6
+
+Start the service:
+
+    sudo /sbin/initctl start strong-pm   
+   
+View the logs:
+
+    tail -f /var/log/messages
