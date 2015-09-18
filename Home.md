@@ -82,3 +82,14 @@ Start the service:
 View the logs:
 
     tail -f /var/log/messages
+
+
+# Confirm the API is working
+
+Add a new image container:
+
+       curl -X POST http://0.0.0.0:3001/api/images/  -H Content-Type:application/json -d '{ "name": "newImageContainer" }'
+   
+Post an image to the new container:
+
+       curl -F "document=@1.jpg"  http://0.0.0.0:3001/api/images/newImageContainer/upload
