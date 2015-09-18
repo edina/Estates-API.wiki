@@ -44,3 +44,7 @@ To deploy to production server, first package (including node dependencies) then
 
     slc build --install --scripts --pack
     slc deploy http://localhost:8701/ ../Estates-API-1.0.0.tgz
+
+To change the profile on the production server (e.g. to user datasources.production.json)
+    
+    slc ctl -C http://localhost:8701/   env-set Estates-API NODE_ENV=production   
